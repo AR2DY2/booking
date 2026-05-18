@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Букинг — книга</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header-logo">Букинг</a>
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">Поиск</a>
+            <a href="#" class="nav-link disabled-link" id="profileLinkBook">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="book-row">
+            
+            <div class="book-left">
+                <div class="book-cover">
+                    <img src="images/Муму обложка.webp" alt="обложка" class="cover-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=cover-placeholder>И. Тургенев<br><strong>МУМУ</strong></div>';">
+                </div>
+                
+                <a href="reader.html" class="read-link">
+                    <button class="read-btn">Читать</button>
+                </a>
+                
+                <div class="two-buttons">
+                    <button class="lib-btn" id="libraryBtn" disabled title="Функция в разработке">В библиотеку</button>
+                    <button class="dots-btn" id="moreBtn" disabled title="Функция в разработке">⋯</button>
+                </div>
+            </div>
+
+            <div class="book-right">
+                <div class="book-year">Рассказ • 1852</div>
+                <h1 class="book-title-page">Муму</h1>
+
+                <div class="book-tabs">
+                    <button class="tab-btn active" id="tabMain">Описание</button>
+                    <button class="tab-btn" id="tabChapters">Главы (3)</button>
+                    <button class="tab-btn" id="tabHeroes">Герои</button>
+                </div>
+
+                <div id="mainTab">
+                    <div class="desc-block">
+                        <p class="desc-text">
+                            Тяжёлая и пронзительная история о глухонемом дворнике Герасиме, вся жизнь которого зависит от прихоти капризной барыни. Единственным светом в его безрадостном существовании становится найденная им собачка Муму. Но и эту маленькую радость у него отнимают, заставив сделать страшный выбор между привязанностью и рабской покорностью.
+                        </p>
+                        <p class="desc-text">
+                            Тургенев не просто обличает ужас крепостного права — он с огромной душевной силой показывает трагедию человека, лишённого права на любовь и собственное достоинство. Эта история долго не отпускает после прочтения.
+                        </p>
+                    </div>
+
+                    <div class="labels">
+                        Бесплатно, Классика, Русская литература, Книга + кино
+                    </div>
+
+                    <div class="info">
+                        <p><strong>Автор:</strong> Иван Тургенев</p>
+                        <p><strong>Год написания:</strong> 1852</p>
+                        <p><strong>Год первой публикации:</strong> 1854, журнал «Современник»</p>
+                        <p><strong>Литературный жанр:</strong> рассказ</p>
+                        <p><strong>Направление:</strong> реализм</p>
+                        <p><strong>Возрастное ограничение:</strong> 16+</p>
+                        <p><strong>Главная тема:</strong> Жестокость крепостного права и беззащитность человека перед чужой волей.</p>
+                    </div>
+                </div>
+
+                <div id="chaptersTab" class="hidden">
+                    <div class="chapters-bar">
+                        <input type="text" id="searchChapter" class="search-chapter" placeholder="Найти главу">
+                        <button class="sort-chapter" id="sortChapterBtn">
+                            <span>С начала</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <polyline points="19 12 12 19 5 12"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="chapters-list" id="chaptersContainer"></div>
+                </div>
+
+                <div id="heroesTab" class="hidden">
+                    <div class="heroes-grid">
+                        <div class="hero-item">
+                            <div class="hero-img-wrap">
+                                <img src="images/Герасим.jpg" alt="Герасим" class="hero-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=hero-placeholder>Г</div>';">
+                            </div>
+                            <div class="hero-info">
+                                <div class="hero-name">Герасим</div>
+                                <div class="hero-title">дворник</div>
+                                <div class="hero-desc">здоровенный но немой</div>
+                            </div>
+                        </div>
+                        <div class="hero-item">
+                            <div class="hero-img-wrap">
+                                <img src="images/Барышня.jpg" alt="Барыня" class="hero-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=hero-placeholder>Б</div>';">
+                            </div>
+                            <div class="hero-info">
+                                <div class="hero-name">барыня</div>
+                                <div class="hero-title">помещица</div>
+                                <div class="hero-desc">капризная и вредная</div>
+                            </div>
+                        </div>
+                        <div class="hero-item">
+                            <div class="hero-img-wrap">
+                                <img src="images/Муму.jpg" alt="Муму" class="hero-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=hero-placeholder>🐕</div>';">
+                            </div>
+                            <div class="hero-info">
+                                <div class="hero-name">Муму</div>
+                                <div class="hero-title">собака</div>
+                                <div class="hero-desc">верная и добрая</div>
+                            </div>
+                        </div>
+                        <div class="hero-item">
+                            <div class="hero-img-wrap">
+                                <img src="images/Татьяна.webp" alt="Татьяна" class="hero-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=hero-placeholder>Т</div>';">
+                            </div>
+                            <div class="hero-info">
+                                <div class="hero-name">Татьяна</div>
+                                <div class="hero-title">прачка</div>
+                                <div class="hero-desc">тихая и забитая</div>
+                            </div>
+                        </div>
+                        <div class="hero-item">
+                            <div class="hero-img-wrap">
+                                <img src="images/Гаврила Андреич.jpg" alt="Гаврила" class="hero-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=hero-placeholder>Г</div>';">
+                            </div>
+                            <div class="hero-info">
+                                <div class="hero-name">Гаврила</div>
+                                <div class="hero-title">дворецкий</div>
+                                <div class="hero-desc">исполнял приказы</div>
+                            </div>
+                        </div>
+                        <div class="hero-item">
+                            <div class="hero-img-wrap">
+                                <img src="images/Капитон Климов.jpg" alt="Капитон" class="hero-img" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=hero-placeholder>К</div>';">
+                            </div>
+                            <div class="hero-info">
+                                <div class="hero-name">Капитон</div>
+                                <div class="hero-title">башмачник</div>
+                                <div class="hero-desc">выпивал постоянно</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let chapters = [
+            { number: 1, title: 'Глава 1' },
+            { number: 2, title: 'Глава 2' },
+            { number: 3, title: 'Глава 3' }
+        ];
+
+        let sortOrder = 'asc';
+
+        document.getElementById('profileLinkBook').addEventListener('click', function(e) {
+            e.preventDefault(); 
+        });
+
+        let btn1 = document.getElementById('tabMain');
+        let btn2 = document.getElementById('tabChapters');
+        let btn3 = document.getElementById('tabHeroes');
+        let panel1 = document.getElementById('mainTab');
+        let panel2 = document.getElementById('chaptersTab');
+        let panel3 = document.getElementById('heroesTab');
+
+        btn1.addEventListener('click', function() {
+            btn1.classList.add('active');
+            btn2.classList.remove('active');
+            btn3.classList.remove('active');
+            panel1.classList.remove('hidden');
+            panel2.classList.add('hidden');
+            panel3.classList.add('hidden');
+        });
+
+        btn2.addEventListener('click', function() {
+            btn2.classList.add('active');
+            btn1.classList.remove('active');
+            btn3.classList.remove('active');
+            panel2.classList.remove('hidden');
+            panel1.classList.add('hidden');
+            panel3.classList.add('hidden');
+            renderChapters(); 
+        });
+
+        btn3.addEventListener('click', function() {
+            btn3.classList.add('active');
+            btn1.classList.remove('active');
+            btn2.classList.remove('active');
+            panel3.classList.remove('hidden');
+            panel1.classList.add('hidden');
+            panel2.classList.add('hidden');
+        });
+
+        function renderChapters() {
+            let searchQuery = document.getElementById('searchChapter').value.toLowerCase();
+
+            let filtered = [];
+            for (let i = 0; i < chapters.length; i++) {
+                if (chapters[i].title.toLowerCase().indexOf(searchQuery) !== -1) {
+                    filtered.push(chapters[i]);
+                }
+            }
+
+            if (sortOrder === 'desc') {
+                filtered = filtered.reverse();
+            }
+
+            let container = document.getElementById('chaptersContainer');
+            let html = '';
+            for (let i = 0; i < filtered.length; i++) {
+                html += '<div class="chapter-item-card" onclick="openChapter(' + filtered[i].number + ')">' + filtered[i].title + '</div>';
+            }
+            container.innerHTML = html;
+        }
+
+        window.openChapter = function(number) {
+            localStorage.setItem('startPage', number);
+            window.location.href = 'reader.html'; 
+        };
+
+        let sortBtn = document.getElementById('sortChapterBtn');
+        if (sortBtn) {
+            sortBtn.addEventListener('click', function() {
+                if (sortOrder === 'asc') {
+                    sortOrder = 'desc';
+                    sortBtn.querySelector('span').textContent = 'С конца';
+                    sortBtn.querySelector('svg').style.transform = 'rotate(180deg)';
+                } else {
+                    sortOrder = 'asc';
+                    sortBtn.querySelector('span').textContent = 'С начала';
+                    sortBtn.querySelector('svg').style.transform = 'rotate(0deg)';
+                }
+                renderChapters(); 
+            });
+        }
+
+        let searchInput = document.getElementById('searchChapter');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                renderChapters();
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Букинг — поиск</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header-logo">Букинг</a>
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link active">Поиск</a>
+            <a href="#" class="nav-link disabled-link" id="profileLinkIndex">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="search-block" id="searchBlock">
+            <h1 class="search-h1">Найдите свою следующую книгу</h1>
+            <p class="search-p">Поиск по названию, автору или жанру классической литературы</p>
+            
+            <div class="search-line">
+                <input type="text" id="searchInput" placeholder="Введите название, автора или жанр...">
+                <button id="searchBtn">Найти</button>
+            </div>
+        </div>
+
+        <div class="books-block" id="topBlock">
+            <h2 class="block-title">Часто ищут</h2>
+            <div class="books-grid grid-top" id="topGrid"></div>
+        </div>
+
+        <div class="books-block hidden" id="resultsBlock">
+            <h2 class="block-title" id="resultsCount">найдено: 0</h2>
+            <div class="books-grid grid-results" id="resultsGrid"></div>
+        </div>
+    </main>
+
+    <script>
+        const books = [
+            { title: "Война и мир", author: "Лев Толстой", genre: "роман-эпопея" },
+            { title: "Преступление и наказание", author: "Фёдор Достоевский", genre: "роман" },
+            { title: "Капитанская дочка", author: "Александр Пушкин", genre: "повесть" },
+            { title: "Мёртвые души", author: "Николай Гоголь", genre: "поэма" },
+            { title: "Отцы и дети", author: "Иван Тургенев", genre: "роман" },
+            { title: "Мастер и Маргарита", author: "Михаил Булгаков", genre: "роман" },
+            { title: "Вишнёвый сад", author: "Антон Чехов", genre: "пьеса" },
+            { title: "Герой нашего времени", author: "Михаил Лермонтов", genre: "роман" },
+            { title: "Собачье сердце", author: "Михаил Булгаков", genre: "повесть" },
+            { title: "Идиот", author: "Фёдор Достоевский", genre: "роман" },
+            { title: "Анна Каренина", author: "Лев Толстой", genre: "роман" },
+            { title: "Обломов", author: "Иван Гончаров", genre: "роман" },
+            { title: "Ревизор", author: "Николай Гоголь", genre: "комедия" },
+            { title: "Муму", author: "Иван Тургенев", genre: "рассказ" },
+            { title: "Тихий Дон", author: "Михаил Шолохов", genre: "роман" },
+            { title: "Двенадцать стульев", author: "Ильф и Петров", genre: "роман" }
+        ];
+
+        let searchInput = document.getElementById('searchInput');
+        let searchBtn = document.getElementById('searchBtn');
+        let searchBlock = document.getElementById('searchBlock');
+        let topBlock = document.getElementById('topBlock');
+        let resultsBlock = document.getElementById('resultsBlock');
+        let topGrid = document.getElementById('topGrid');
+        let resultsGrid = document.getElementById('resultsGrid');
+        let resultsCount = document.getElementById('resultsCount');
+
+        document.getElementById('profileLinkIndex').addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+
+        window.openBook = function(title) {
+            if (title === "Муму") {
+                window.location.href = "book.html";
+            } else {
+                console.log('Книга "' + title + '" будет доступна в следующем обновлении');
+            }
+        }
+
+        function makeCard(book) {
+            return `
+                <div class="book-card" onclick="openBook('${book.title}')">
+                    <div class="book-cover-placeholder"></div>
+                    <div class="book-title">${book.title}</div>
+                    <div class="book-author">${book.author}</div>
+                    <div class="book-genre">${book.genre}</div>
+                </div>
+            `;
+        }
+
+        function showTop() {
+            let firstSix = books.slice(0, 6);
+            let html = '';
+            for (let i = 0; i < firstSix.length; i++) {
+                html += makeCard(firstSix[i]);
+            }
+            topGrid.innerHTML = html;
+        }
+
+        function searchBooks() {
+            let query = searchInput.value.trim().toLowerCase();
+            
+            searchBlock.classList.add('minimized');
+            topBlock.classList.add('hidden');
+            resultsBlock.classList.remove('hidden');
+            
+            let results = [];
+            
+            if (query === "") {
+                results = books.slice();
+            } else {
+                for (let i = 0; i < books.length; i++) {
+                    let b = books[i];
+                    if (b.title.toLowerCase().includes(query) || 
+                        b.author.toLowerCase().includes(query) || 
+                        b.genre.toLowerCase().includes(query)) {
+                        results.push(b);
+                    }
+                }
+            }
+            
+            resultsCount.textContent = `найдено: ${results.length}`;
+            
+            let html = '';
+            for (let i = 0; i < results.length; i++) {
+                html += makeCard(results[i]);
+            }
+            resultsGrid.innerHTML = html;
+            
+            if (results.length === 0 && query !== "") {
+                resultsGrid.innerHTML = '<div style="text-align:center;padding:40px;grid-column:1/-1;">Ничего не нашлось. Попробуйте "муму"</div>';
+            }
+        }
+
+        searchBtn.addEventListener('click', searchBooks);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+        
+        showTop();
+    </script>
+</body>
+</html>

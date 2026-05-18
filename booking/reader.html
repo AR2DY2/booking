@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Букинг - читалка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="header-logo">Букинг</a>
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">Поиск</a>
+            <a href="#" class="nav-link disabled-link" id="profileLinkReader">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <div class="reader-wrap">
+
+            <div class="reader-top">
+                <a href="book.html" class="back-link">← Назад</a>
+                <h1 class="reader-title">Муму</h1>
+
+                <div class="zoom-block">
+                    <button id="zoomMinus" class="zoom-btn">A-</button>
+                    <button id="zoomPlus" class="zoom-btn">A+</button>
+                </div>
+            </div>
+
+            <div class="reader-text" id="readerText">
+                <div id="page1">
+                    <p>В одной из отдаленных улиц Москвы, в сером доме с белыми колоннами, антресолью и покривившимся балконом, жила некогда барыня, вдова, окруженная многочисленною дворней. Сыновья ее служили в Петербурге, дочери вышли замуж; она выезжала редко и уединенно доживала последние годы своей скупой и скучающей старости. День ее, нерадостный и ненастный, давно прошел; но и вечер ее был чернее ночи.</p>
+                    
+                    <p>Из числа всей ее челяди самым замечательным лицом был дворник Герасим, мужчина двенадцати вершков роста, сложенный богатырем и глухонемой от рожденья. Барыня взяла его из деревни, где он жил один, в небольшой избушке, отдельно от братьев, и считался едва ли не самым исправным тягловым мужиком. Одаренный необычайной силой, он работал за четверых — дело спорилось в его руках, и весело было смотреть на него, когда он либо пахал и, налегая огромными ладонями на соху, казалось, один, без помощи лошаденки, взрезывал упругую грудь земли, либо о Петров день так сокрушительно действовал косой, что хоть бы молодой березовый лесок смахивать с корней долой, либо проворно и безостановочно молотил трехаршинным цепом, и как рычаг опускались и поднимались продолговатые и твердые мышцы его плечей.</p>
+                </div>
+                
+                <div id="page2" style="display: none;">
+                    <p>Постоянное безмолвие придавало торжественную важность его неистомной работе. Славный он был мужик, и не будь его несчастье, всякая девка охотно пошла бы за него замуж… Но вот Герасима привезли в Москву, купили ему сапоги, сшили кафтан на лето, на зиму тулуп, дали ему в руки метлу и лопату и определили его дворником.</p>
+                    
+                    <p>Крепко не полюбилось ему сначала его новое житье. С детства привык он к полевым работам, к деревенскому быту. Отчужденный несчастьем своим от сообщества людей, он вырос немой и могучий, как дерево растет на плодородной земле. Перевезенный в город, он не понимал, что с ним такое деется, — скучал и недоумевал, как недоумевает молодой, здоровый бык, которого только что взяли с нивы, где сочная трава росла ему по брюхо, взяли, поставили в вагон железной дороги — и вот, обдавая его тучное тело то дымом с искрами, то волнистым паром, мчат его теперь, мчат со стуком и визгом, а куда — бог весть!</p>
+                </div>
+                
+                <div id="page3" style="display: none;">
+                    <p>Занятия Герасима по новой его должности казались ему шуткой после тяжких мужицких работ; через полчаса все у него было готово, и он опять останавливался посреди двора и глядел разинув рот на всех проходящих, словно желая добиться от них решения своего загадочного положения. Он прожил так с год. Наконец, судьба его улыбнулась: барыня заметила его и однажды даже, разговорившись с главным своим дворецким, Гаврилой, отозвалась о нем с похвалой: «Он, — говорит, — у меня, слава богу, смирный, — не то что иные».</p>
+                    
+                    <p>После такого отзыва Гаврила погладил его по плечу и сказал: «Слушай, Герасим, — говорит, — понравился ты барыне; ступай в люди и служи как следует; за всё будут деньги давать: приданое для молодых людей, холстины и прочее». Герасим стоял и слушал, уперши руки в бока; потом вдруг улыбнулся и вышел вон. Так прошло еще несколько времени. Герасим исправно исполнял свою должность и уже свыкся с своим положением, как вдруг случилось одно неожиданное обстоятельство, которое нарушило весь порядок его жизни.</p>
+                </div>
+            </div>
+
+            <div class="reader-bottom">
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevPageBtn">← Предыдущая</button>
+                    <button class="nav-btn" id="nextPageBtn">Следующая →</button>
+                </div>
+                <div class="page-count" id="pageCounter">Страница 1 из 3</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let pages = {
+            1: document.getElementById('page1'),
+            2: document.getElementById('page2'),
+            3: document.getElementById('page3')
+        };
+        
+        let currentPage = 1;
+        let totalPages = 3;
+        
+        let startPage = localStorage.getItem('startPage');
+        if (startPage >= 1 && startPage <= 3) {
+            currentPage = parseInt(startPage);
+        }
+        localStorage.removeItem('startPage');
+        
+        let fontSize = 16;
+        let textContainer = document.getElementById('readerText');
+        let prevBtn = document.getElementById('prevPageBtn');
+        let nextBtn = document.getElementById('nextPageBtn');
+        let pageCounter = document.getElementById('pageCounter');
+        
+        document.getElementById('profileLinkReader').addEventListener('click', function(e) {
+            e.preventDefault();
+        });
+        
+        function showPage(pageNumber) {
+            for (let i = 1; i <= 3; i++) {
+                if (pages[i]) {
+                    pages[i].style.display = 'none';
+                }
+            }
+            
+            if (pages[pageNumber]) {
+                pages[pageNumber].style.display = 'block';
+            }
+            
+            pageCounter.innerText = 'Страница ' + pageNumber + ' из ' + totalPages;
+            
+            if (pageNumber <= 1) {
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+            }
+            
+            if (pageNumber >= totalPages) {
+                nextBtn.disabled = true;
+            } else {
+                nextBtn.disabled = false;
+            }
+        }
+        
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+        
+        function zoomIn() {
+            if (fontSize < 24) {
+                fontSize = fontSize + 2;
+                textContainer.style.fontSize = fontSize + 'px';
+            }
+        }
+        
+        function zoomOut() {
+            if (fontSize > 12) {
+                fontSize = fontSize - 2;
+                textContainer.style.fontSize = fontSize + 'px';
+            }
+        }
+        
+        nextBtn.addEventListener('click', nextPage);
+        prevBtn.addEventListener('click', prevPage);
+        document.getElementById('zoomPlus').addEventListener('click', zoomIn);
+        document.getElementById('zoomMinus').addEventListener('click', zoomOut);
+        
+        showPage(currentPage);
+        textContainer.style.fontSize = fontSize + 'px';
+    </script>
+</body>
+</html>
